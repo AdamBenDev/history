@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adam Ben Salha — Source register guide</title>
+<meta name="description" content="Adam Ben Salha. Field definitions and offline checks for a register of historical sources.">
+<meta name="author" content="Adam Ben Salha">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fcfaf5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adam Ben Salha — Source register guide">
+<meta property="og:description" content="Adam Ben Salha. Field definitions and offline checks for a register of historical sources.">
+<meta property="og:locale" content="en_GB">
+<link rel="canonical" href="https://adambendev.github.io/history/guide.html"><meta property="og:url" content="https://adambendev.github.io/history/guide.html"><link rel="icon" href="initial.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="insignia" href="index.html" aria-label="Adam Ben Salha, home"><img src="initial.svg" width="52" height="52" alt="">Adam Ben Salha</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="data-code.html" aria-current="location">Data &amp; Code</a><a href="cv.html">Academic CV</a><a href="contact.html">Contact</a></nav>
+</header>
+<main id="main" tabindex="-1" class="page guide">
+<p class="eyebrow">Data &amp; Code</p><h1>Source register guide</h1>
+<div class="columns"><div class="prose"><p>Use one row for each passage or observation that bears on a claim. Give two passages from the same document different keys and retain the shared shelfmark. This makes it possible to compare readings without treating the two entries as independent witnesses.</p><h2>Fields</h2><dl><dt><code>source_id</code></dt><dd>A permanent, unique key beginning with an ASCII letter. Later characters may include letters, numbers, full stops, hyphens and underscores.</dd><dt><code>reference</code></dt><dd>Repository and shelfmark, or a citation identifying the edition or study used.</dd><dt><code>locator</code></dt><dd>Folio, side and line, page and note, table and cell, or another precise location within the item.</dd><dt><code>access</code></dt><dd>Use original, facsimile, edition, catalogue, secondary or unseen. Record what you actually consulted.</dd><dt><code>evidence</code></dt><dd>Use attested for an explicit statement, editorial for a supplied reading, inferred for an inference or unknown where verification is pending. An unseen source takes unknown.</dd><dt><code>unit</code></dt><dd>Specify what is counted or observed. Keep persons, households, transactions and sums separate. Write not applicable where appropriate.</dd><dt><code>uncertainty</code></dt><dd>Identify the doubtful reading or the limit of the evidence. Include any dependence on a second witness.</dd><dt><code>rights</code></dt><dd>Use unknown, restricted, permission, open or public-domain. Keep the legal basis and permitted uses separately.</dd><dt><code>stable_url</code></dt><dd>Optional. Add a persistent public HTTP or HTTPS reference. Omit personal links and access parameters.</dd></dl><p>Keep the header and column order. Save in UTF-8 with commas as separators. Enclose a field containing a comma in double quotation marks. Use text mode when importing identifiers into a spreadsheet.</p>
+<h2 id="check">Local check</h2><p>With Python 3.9 or later, place `sources.csv` and `check_register.py` in the same directory, then run the following command there.</p><pre><code>python3 check_register.py sources.csv</code></pre><p>To check the empty form, add --template. Exit status 0 means the structural checks passed, 1 means the table needs attention and 2 means the file could not be read. The script uses only the Python standard library. No documents are uploaded. It checks the fields and identifiers. Historical interpretation, accuracy, licensing and independence of witnesses still require a reader’s judgement.</p><a class="more" href="data-code.html">Back to Data &amp; Code <span aria-hidden="true" class="arrow">→</span></a></div>
+<aside><h2 class="eyebrow">Working files</h2><ul><li><a href="sources.csv" download>Source register (CSV)</a></li><li><a href="check_register.py" download>Register check (Python)</a></li><li><a href="source-register.md" download>Field guide (Markdown)</a></li><li><a href="#check">Run the check</a></li></ul></aside></div>
+</main>
+<footer><span>Adam Ben Salha</span><div class="footlinks"><a href="https://orcid.org/0009-0001-8303-3101" rel="me">ORCID</a><a href="cv.pdf">CV (PDF)</a><a href="contact.html">Contact</a></div></footer>
+</body>
+</html>

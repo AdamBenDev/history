@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adam Ben Salha — Data &amp; Code</title>
+<meta name="description" content="Adam Ben Salha. Download a blank source register, a local Python checker and a guide to historical evidence.">
+<meta name="author" content="Adam Ben Salha">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fcfaf5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adam Ben Salha — Data &amp; Code">
+<meta property="og:description" content="Adam Ben Salha. Download a blank source register, a local Python checker and a guide to historical evidence.">
+<meta property="og:locale" content="en_GB">
+<link rel="canonical" href="https://adambendev.github.io/history/data-code.html"><meta property="og:url" content="https://adambendev.github.io/history/data-code.html"><link rel="icon" href="initial.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="insignia" href="index.html" aria-label="Adam Ben Salha, home"><img src="initial.svg" width="52" height="52" alt="">Adam Ben Salha</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="data-code.html" aria-current="page">Data &amp; Code</a><a href="cv.html">Academic CV</a><a href="contact.html">Contact</a></nav>
+</header>
+<main id="main" tabindex="-1" class="page data-code">
+<p class="eyebrow">Data &amp; Code</p><h1>A register for historical sources</h1>
+<p class="deck">A source register, a guide to documenting readings and two small tools for checking historical evidence and counts.</p>
+<div class="columns"><div class="prose"><h2 id="overlap">When two lists overlap</h2>
+<p>Suppose two lists name people from the same community. Each person appears at most once in each list. How many distinct people do they record together?</p>
+<p>Let <var>A</var> and <var>B</var> be the numbers of people in the two lists, and <var>C</var> the number who appear in both. The combined count is <strong><var>A</var> + <var>B</var> − <var>C</var></strong>.</p>
+<p>If the overlap is unknown, the count lies between the length of the longer list and the sum of the two lengths. A secure identification in both lists lowers the upper bound. Neither bound accounts for people absent from both lists.</p>
+<p>The historical question comes first. If an entry records a payment for a household, the unit has changed. Counting names or payments would answer a different question.</p>
+<p><a class="download" href="overlap.py" download>Download the overlap calculator <span aria-hidden="true">↓</span></a></p>
+<details><summary>How to calculate the bounds</summary><p>Run <code>python3 overlap.py --help</code> in the download folder. Supply the two list sizes as whole numbers. Use <code>--min-overlap</code> for the number of secure matches and <code>--max-overlap</code> for the largest plausible overlap. Set both to the same value if the overlap is known exactly.</p><p>The calculator uses counts only. Resolve duplicates within each list first. The limits describe the people recorded in at least one list.</p></details>
+<h2>Source register files</h2>
+<ul class="resource-list"><li><h3>Source register</h3><p>Record a passage, its precise location, the form in which you consulted it and the unit it describes.</p><a class="download" href="sources.csv" download>Download CSV <span aria-hidden="true">↓</span></a></li>
+<li><h3>Register check</h3><p>Check the file structure, locate repeated identifiers and flag missing fields or inconsistent evidence labels. The script runs on your computer.</p><a class="download" href="check_register.py" download>Download Python script <span aria-hidden="true">↓</span></a></li>
+<li><h3>Field guide</h3><p>Read the definitions, the controlled vocabularies and the instructions for running the check.</p><a class="more" href="guide.html">Read the guide <span aria-hidden="true" class="arrow">→</span></a></li></ul></div>
+<aside><h2 class="eyebrow">Scope</h2><p>These are general research tools. The register contains column headings only. The two lists illustrate a counting rule without using research data.</p><h2 class="eyebrow">Requirements</h2><p>UTF-8 CSV and Python 3.9 or later. The check uses the standard library and works offline.</p><h2 class="eyebrow">Interpretation</h2><p>A valid row can still contain a mistaken reading. Check every claim against the source.</p></aside></div>
+</main>
+<footer><span>Adam Ben Salha</span><div class="footlinks"><a href="https://orcid.org/0009-0001-8303-3101" rel="me">ORCID</a><a href="cv.pdf">CV (PDF)</a><a href="contact.html">Contact</a></div></footer>
+</body>
+</html>

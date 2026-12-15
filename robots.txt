@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adambendev.github.io/history/sitemap.xml
